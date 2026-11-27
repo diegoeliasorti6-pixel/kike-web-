@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795261136518,
+      "tag": "0000_create_booking_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795262565183,
+      "tag": "0001_private_appointments_profiles_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795262893977,
+      "tag": "0002_owner_manual_appointments",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795263178959,
+      "tag": "0003_store_registration_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795268343185,
+      "tag": "0004_weekly_and_date_changes",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795288472554,
+      "tag": "0005_close_legacy_booking_inserts",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795341924389,
+      "tag": "0006_remote_training_plans",
+      "breakpoints": true
+    }
+  ]
+}
