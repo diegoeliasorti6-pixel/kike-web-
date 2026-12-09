@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { AccountButton } from "@/components/account-button";
+import { Logo } from "@/components/logo";
+import { PublicReviews } from "@/components/public-reviews";
 import { RequestSection } from "@/components/request-section";
+import { useLang } from "@/lib/i18n";
 import { SERVICE_ZONE, WA_GENERAL, WHATSAPP_DISPLAY } from "@/lib/site";
-const logoAsset = { url: "/kike-bogantes-simbolo.png" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Entrena con Kike Bogantes a domicilio en Madrid o con un plan semanal a distancia y chat privado. Solicita tu entrenamiento personalizado.",
+          "Entrena con Kike Bogantes a domicilio en Madrid o con un plan semanal a distancia y chat privado. Solicita tu entrenamiento personalizado. Personal trainer at home in Madrid.",
       },
       { property: "og:title", content: "Kike Bogantes · Entrenador personal a domicilio" },
       {
@@ -29,31 +31,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const FEATURES: Array<[string, string, string]> = [
-  ["01", "Voy a ti", "Sin desplazamientos ni cuotas de gimnasio. Entrenas donde estás cómodo."],
-  [
-    "02",
-    "Yo lo llevo todo",
-    "Gomas y equipamiento ligero: no necesitas nada. Tú solo pon las ganas.",
-  ],
-  ["03", "Plan a tu medida", "Fuerza, pérdida de peso, movilidad o volver a ponerte en forma."],
-];
-
-const STEPS: Array<[string, string]> = [
-  ["Hablamos.", "Me cuentas tu objetivo, tu zona y tu disponibilidad."],
-  ["Primera sesión.", "Valoro tu nivel y preparamos tu plan."],
-  ["A entrenar.", "Sesiones de 1 hora, a tu ritmo, con seguimiento real."],
-];
-
-const FAQ: Array<[string, string]> = [
-  ["¿Qué material llevas?", "Todo: gomas y equipamiento ligero. Tú no tienes que poner nada, solo las ganas."],
-  ["¿Cuánto dura una sesión?", "1 hora, calentamiento y vuelta a la calma incluidos."],
-  ["¿Hace falta que tenga material?", "No. Lo llevo yo todo; tú pones las ganas."],
-  ["¿Puedo entrenar con mi pareja o un amigo?", "Sí, dime cuántos sois cuando hablemos y lo organizamos."],
-  [`¿Qué zona cubres?`, SERVICE_ZONE + ". Si estás un poco más lejos, escríbeme y lo vemos."],
-];
+function useZone() {
+  const { lang } = useLang();
+  return lang === "en" ? "Madrid and surroundings" : SERVICE_ZONE;
+}
 
 function Index() {
+  const { t } = useLang();
+  const zone = useZone();
   return (
     <main className="min-h-screen bg-background text-foreground font-body">
       <Header />
@@ -62,13 +47,13 @@ function Index() {
       <Services />
       <HowItWorks />
       <RequestSection />
-      <Reviews />
+      <PublicReviews />
       <Faq />
       <FinalCta />
       <footer className="px-6 py-10 text-center text-sm text-muted-foreground">
-        <img src={logoAsset.url} alt="Logo de Kike Bogantes" width={374} height={374} className="mx-auto mb-6 h-20 w-20" loading="lazy" />
-        © Kike Bogantes · Entrenador personal a domicilio · {SERVICE_ZONE} · WhatsApp {WHATSAPP_DISPLAY}
-        <nav aria-label="Información legal" className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2"><Link to="/aviso-legal" className="underline">Aviso legal</Link><Link to="/privacidad" className="underline">Privacidad</Link><Link to="/cookies" className="underline">Cookies</Link></nav>
+        <Logo className="mx-auto mb-6 h-20 w-20" />
+        <nav aria-label={t("Información legal", "Legal information")} className="mb-4 flex flex-wrap justify-center gap-x-5 gap-y-2"><Link to="/aviso-legal" className="underline">{t("Aviso legal", "Legal notice")}</Link><Link to="/privacidad" className="underline">{t("Privacidad", "Privacy")}</Link><Link to="/cookies" className="underline">Cookies</Link></nav>
+        © Kike Bogantes · {t("Entrenador personal a domicilio", "Personal trainer at home")} · {zone} · WhatsApp {WHATSAPP_DISPLAY}
       </footer>
       <WhatsAppFloat />
     </main>
@@ -76,20 +61,21 @@ function Index() {
 }
 
 function Header() {
+  const { t } = useLang();
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 md:gap-4 md:px-6">
-        <a href="/" aria-label="Kike Bogantes · Inicio" className="flex min-w-0 items-center gap-2 md:gap-3">
-          <img src={logoAsset.url} alt="Logo de Kike Bogantes" width={374} height={374} className="h-14 w-14 shrink-0 md:h-16 md:w-16" />
+        <a href="/" aria-label={t("Kike Bogantes · Inicio", "Kike Bogantes · Home")} className="flex min-w-0 items-center gap-2 md:gap-3">
+          <Logo className="h-14 w-14 shrink-0 md:h-16 md:w-16" />
           <span className="max-w-28 text-base font-bold leading-tight md:max-w-none md:text-xl">Kike Bogantes</span>
         </a>
         <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
           <a className="hover:text-primary" href="#como-funciona">
-            Cómo funciona
+            {t("Cómo funciona", "How it works")}
           </a>
-          <Link className="hover:text-primary" to="/planes">Planes a distancia</Link>
+          <Link className="hover:text-primary" to="/planes">{t("Planes a distancia", "Remote plans")}</Link>
           <a className="hover:text-primary" href="#preguntas">
-            Preguntas
+            {t("Preguntas", "FAQ")}
           </a>
         </nav>
         <AccountButton />
@@ -99,49 +85,57 @@ function Header() {
 }
 
 function Hero() {
+  const { t } = useLang();
+  const zone = useZone();
   return (
     <section className="mx-auto max-w-6xl px-6 pb-16 pt-12 md:pb-24 md:pt-20">
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-        Entrenador personal a domicilio
+        {t("Entrenador personal a domicilio", "Personal trainer at your home")}
       </p>
       <h1 className="mt-4 font-display text-6xl leading-[0.9] md:text-8xl">
-        Tu salón es
+        {t("Tu salón es", "Your living room is")}
         <br />
-        el gimnasio.
+        {t("el gimnasio.", "the gym.")}
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-        Voy a tu casa con mi material y entrenamos juntos. Tú pones las ganas, yo pongo el resto.
+        {t("Voy a tu casa con mi material y entrenamos juntos. Tú pones las ganas, yo pongo el resto.", "I come to your home with my equipment and we train together. You bring the motivation, I bring the rest.")}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href={WA_GENERAL}
           className="rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground shadow-glow"
         >
-          Escríbeme por WhatsApp
+          {t("Escríbeme por WhatsApp", "Message me on WhatsApp")}
         </a>
         <a
           href="#reserva"
           className="rounded-full border border-border bg-card px-8 py-4 font-semibold hover:bg-accent"
         >
-          Pedir cita
+          {t("Pedir cita", "Book a session")}
         </a>
       </div>
       <p className="mt-6 text-sm text-muted-foreground">
-        Zona: {SERVICE_ZONE} · Sesiones de 1 hora · Material incluido
+        {t("Zona", "Area")}: {zone} · {t("Sesiones de 1 hora · Material incluido", "1-hour sessions · Equipment included")}
       </p>
     </section>
   );
 }
 
 function Features() {
+  const { t } = useLang();
+  const features: Array<[string, string, string]> = [
+    ["01", t("Voy a ti", "I come to you"), t("Sin desplazamientos ni cuotas de gimnasio. Entrenas donde estás cómodo.", "No commuting or gym fees. You train where you feel comfortable.")],
+    ["02", t("Yo lo llevo todo", "I bring everything"), t("Gomas y equipamiento ligero: no necesitas nada. Tú solo pon las ganas.", "Bands and light equipment: you need nothing. Just bring the motivation.")],
+    ["03", t("Plan a tu medida", "A plan made for you"), t("Fuerza, pérdida de peso, movilidad o volver a ponerte en forma.", "Strength, weight loss, mobility or getting back in shape.")],
+  ];
   return (
     <section className="bg-secondary px-6 py-20 text-secondary-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
-        {FEATURES.map(([n, t, d]) => (
+        {features.map(([n, title, description]) => (
           <div key={n}>
             <span className="font-display text-5xl text-primary">{n}</span>
-            <h2 className="mt-2 font-display text-3xl">{t}</h2>
-            <p className="mt-3 opacity-80">{d}</p>
+            <h2 className="mt-2 font-display text-3xl">{title}</h2>
+            <p className="mt-3 opacity-80">{description}</p>
           </div>
         ))}
       </div>
@@ -150,24 +144,31 @@ function Features() {
 }
 
 function Services() {
+  const { t } = useLang();
   return <section className="border-b border-border px-6 py-20">
-    <div className="mx-auto max-w-6xl"><h2 className="font-display text-5xl">Dos formas de entrenar</h2><div className="mt-10 grid gap-10 md:grid-cols-2">
-      <div><House className="size-8 text-primary" /><h3 className="mt-4 font-display text-3xl">A domicilio</h3><p className="mt-4 max-w-md text-muted-foreground">Kike va a tu casa en Madrid y alrededores con todo el material. Una sesión a la semana, a tu medida.</p><Button className="mt-6" asChild><a href="#reserva">Pedir cita a domicilio</a></Button></div>
-      <div className="border-t border-border pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0"><ClipboardList className="size-8 text-primary" /><h3 className="mt-4 font-display text-3xl">Plan a distancia</h3><p className="mt-4 max-w-md text-muted-foreground">Entrena por tu cuenta, sin visitas a casa. Kike prepara tu agenda semanal con lo que debes hacer cada día y te acompaña por chat.</p><Button className="mt-6" variant="outline" asChild><Link to="/planes">Solicitar plan a distancia</Link></Button></div>
+    <div className="mx-auto max-w-6xl"><h2 className="font-display text-5xl">{t("Dos formas de entrenar", "Two ways to train")}</h2><div className="mt-10 grid gap-10 md:grid-cols-2">
+      <div><House className="size-8 text-primary" /><h3 className="mt-4 font-display text-3xl">{t("A domicilio", "At your home")}</h3><p className="mt-4 max-w-md text-muted-foreground">{t("Kike va a tu casa en Madrid y alrededores con todo el material. Una sesión a la semana, a tu medida.", "Kike comes to your home in Madrid and surroundings with all the equipment. One session a week, tailored to you.")}</p><Button className="mt-6" asChild><a href="#reserva">{t("Pedir cita a domicilio", "Book a home session")}</a></Button></div>
+      <div className="border-t border-border pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0"><ClipboardList className="size-8 text-primary" /><h3 className="mt-4 font-display text-3xl">{t("Plan a distancia", "Remote plan")}</h3><p className="mt-4 max-w-md text-muted-foreground">{t("Entrena por tu cuenta, sin visitas a casa. Kike prepara tu agenda semanal con lo que debes hacer cada día y te acompaña por chat.", "Train on your own, no home visits. Kike prepares your weekly schedule with what to do each day and supports you by chat.")}</p><Button className="mt-6" variant="outline" asChild><Link to="/planes">{t("Solicitar plan a distancia", "Request a remote plan")}</Link></Button></div>
     </div></div>
   </section>;
 }
 
 function HowItWorks() {
+  const { t } = useLang();
+  const steps: Array<[string, string]> = [
+    [t("Hablamos.", "We talk."), t("Me cuentas tu objetivo, tu zona y tu disponibilidad.", "Tell me your goal, your area and your availability.")],
+    [t("Primera sesión.", "First session."), t("Valoro tu nivel y preparamos tu plan.", "I assess your level and we prepare your plan.")],
+    [t("A entrenar.", "Let's train."), t("Sesiones de 1 hora, a tu ritmo, con seguimiento real.", "1-hour sessions at your pace, with real follow-up.")],
+  ];
   return (
     <section id="como-funciona" className="mx-auto max-w-6xl px-6 py-20">
-      <h2 className="font-display text-5xl">Cómo funciona</h2>
+      <h2 className="font-display text-5xl">{t("Cómo funciona", "How it works")}</h2>
       <ol className="mt-8 space-y-6 text-lg">
-        {STEPS.map(([t, d], i) => (
-          <li key={t} className="flex gap-4">
+        {steps.map(([title, description], i) => (
+          <li key={title} className="flex gap-4">
             <span className="font-display text-3xl text-primary">{i + 1}</span>
             <span>
-              <b className="text-primary">{t}</b> {d}
+              <b className="text-primary">{title}</b> {description}
             </span>
           </li>
         ))}
@@ -176,36 +177,22 @@ function HowItWorks() {
   );
 }
 
-const REVIEWS: Array<[string, string, string]> = [
-  ["Laura M.", "Chamberí", "En tres meses he ganado fuerza y ya no me duele la espalda. Kike llega puntual con todo y yo solo me cambio de ropa."],
-  ["Javier R.", "Pozuelo", "Llevaba años pagando un gimnasio al que no iba. Con Kike en casa no hay excusa. Muy profesional y cercano."],
-  ["Carmen y Luis", "Getafe", "Entrenamos los dos juntos una vez a la semana. Las sesiones se pasan volando y se nota el cambio."],
-];
-
-function Reviews() {
-  return (
-    <section id="resenas" className="mx-auto max-w-6xl px-6 py-20">
-      <h2 className="font-display text-5xl">Lo que dicen</h2>
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
-        {REVIEWS.map(([name, zone, text]) => (
-          <figure key={name} className="rounded-3xl border border-border bg-card p-7">
-            <p aria-label="5 de 5 estrellas" className="text-primary">★★★★★</p>
-            <blockquote className="mt-3">“{text}”</blockquote>
-            <figcaption className="mt-4 text-sm font-semibold">{name} <span className="font-normal text-muted-foreground">· {zone}</span></figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Faq() {
+  const { t } = useLang();
+  const zone = useZone();
+  const faq: Array<[string, string]> = [
+    [t("¿Qué material llevas?", "What equipment do you bring?"), t("Todo: gomas y equipamiento ligero. Tú no tienes que poner nada, solo las ganas.", "Everything: bands and light equipment. You don't need to provide anything, just the motivation.")],
+    [t("¿Cuánto dura una sesión?", "How long is a session?"), t("1 hora, calentamiento y vuelta a la calma incluidos.", "1 hour, warm-up and cool-down included.")],
+    [t("¿Hace falta que tenga material?", "Do I need my own equipment?"), t("No. Lo llevo yo todo; tú pones las ganas.", "No. I bring everything; you bring the motivation.")],
+    [t("¿Puedo entrenar con mi pareja o un amigo?", "Can I train with my partner or a friend?"), t("Sí, dime cuántos sois cuando hablemos y lo organizamos.", "Yes, tell me how many you are when we talk and we'll sort it out.")],
+    [t("¿Qué zona cubres?", "What area do you cover?"), zone + t(". Si estás un poco más lejos, escríbeme y lo vemos.", ". If you're a bit further away, write to me and we'll see.")],
+  ];
   return (
     <section id="preguntas" className="border-t border-border bg-muted/40 px-6 py-20">
       <div className="mx-auto max-w-3xl">
-        <h2 className="font-display text-5xl">Preguntas</h2>
+        <h2 className="font-display text-5xl">{t("Preguntas", "Questions")}</h2>
         <Accordion type="single" collapsible className="mt-8">
-          {FAQ.map(([q, a], i) => (
+          {faq.map(([q, a], i) => (
             <AccordionItem key={q} value={`item-${i}`}>
               <AccordionTrigger className="text-left text-lg font-semibold">{q}</AccordionTrigger>
               <AccordionContent>{a}</AccordionContent>
@@ -218,24 +205,26 @@ function Faq() {
 }
 
 function FinalCta() {
+  const { t } = useLang();
   return (
     <section className="bg-primary px-6 py-20 text-center text-primary-foreground">
-      <h2 className="font-display text-5xl md:text-7xl">¿Empezamos esta semana?</h2>
+      <h2 className="font-display text-5xl md:text-7xl">{t("¿Empezamos esta semana?", "Shall we start this week?")}</h2>
       <a
         href={WA_GENERAL}
         className="mt-8 inline-block rounded-full bg-background px-8 py-4 font-semibold text-foreground"
       >
-        Escríbeme por WhatsApp
+        {t("Escríbeme por WhatsApp", "Message me on WhatsApp")}
       </a>
     </section>
   );
 }
 
 function WhatsAppFloat() {
+  const { t } = useLang();
   return (
     <a
       href={WA_GENERAL}
-      aria-label="Escribir a Kike Bogantes por WhatsApp"
+      aria-label={t("Escribir a Kike Bogantes por WhatsApp", "Message Kike Bogantes on WhatsApp")}
       className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-glow"
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

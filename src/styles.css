@@ -155,6 +155,36 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+/* Versión de día: mismo diseño, fondo claro. El logo se invierte (negro <-> blanco). */
+:root[data-theme="day"] {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.16 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0 0);
+  --primary: oklch(0.82 0.17 95);
+  --primary-foreground: oklch(0.16 0 0);
+  --secondary: oklch(0.16 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.42 0 0);
+  --accent: oklch(0.94 0 0);
+  --accent-foreground: oklch(0.16 0 0);
+  --border: oklch(0 0 0 / 12%);
+  --input: oklch(0 0 0 / 20%);
+  --ring: oklch(0.6 0.15 95);
+  color-scheme: light;
+}
+:root[data-theme="night"] { color-scheme: dark; }
+
+/* El amarillo como texto, más oscuro en día para que se lea sobre fondo claro. */
+:root[data-theme="day"] .text-primary { color: oklch(0.52 0.12 90); }
+
+.logo-day { display: none; }
+:root[data-theme="day"] .logo-night { display: none; }
+:root[data-theme="day"] .logo-day { display: inline-block; }
+
 @layer base {
   * {
     border-color: var(--color-border);

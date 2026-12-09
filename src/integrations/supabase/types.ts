@@ -46,6 +46,81 @@ export type Database = {
           },
         ]
       }
+      availability_slots: {
+        Row: { start_time: string; weekday: number }
+        Insert: { start_time: string; weekday: number }
+        Update: { start_time?: string; weekday?: number }
+        Relationships: []
+      }
+      progress_entries: {
+        Row: {
+          created_at: string
+          day: string
+          hip_cm: number | null
+          id: string
+          note: string | null
+          user_id: string
+          waist_cm: number | null
+          weight_kg: number | null
+        }
+        Insert: {
+          created_at?: string
+          day: string
+          hip_cm?: number | null
+          id?: string
+          note?: string | null
+          user_id: string
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          hip_cm?: number | null
+          id?: string
+          note?: string | null
+          user_id?: string
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Relationships: []
+      }
+      reminder_log: {
+        Row: { appointment_id: string; day: string; sent_at: string }
+        Insert: { appointment_id: string; day: string; sent_at?: string }
+        Update: { appointment_id?: string; day?: string; sent_at?: string }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          rating: number
+          status: string
+          user_id: string
+        }
+        Insert: {
+          author_name: string
+          body: string
+          created_at?: string
+          id?: string
+          rating: number
+          status?: string
+          user_id: string
+        }
+        Update: {
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+          rating?: number
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       appointments: {
         Row: {
           address: string
@@ -58,6 +133,7 @@ export type Database = {
           proposed_by: string | null
           proposed_day: string | null
           proposed_time: string | null
+          requested_time: string | null
           starts_at: string | null
           status: string
           surname: string
@@ -75,6 +151,7 @@ export type Database = {
           proposed_by?: string | null
           proposed_day?: string | null
           proposed_time?: string | null
+          requested_time?: string | null
           starts_at?: string | null
           status?: string
           surname: string
@@ -92,6 +169,7 @@ export type Database = {
           proposed_by?: string | null
           proposed_day?: string | null
           proposed_time?: string | null
+          requested_time?: string | null
           starts_at?: string | null
           status?: string
           surname?: string
@@ -305,6 +383,34 @@ export type Database = {
           p_time: string
         }
         Returns: string
+      }
+      free_slots: {
+        Args: { p_from: string; p_to: string }
+        Returns: { day: string; slot_time: string }[]
+      }
+      list_progress_clients: {
+        Args: Record<PropertyKey, never>
+        Returns: { name: string; surname: string; user_id: string }[]
+      }
+      moderate_review: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
+      request_appointment_slot: {
+        Args: {
+          p_address: string
+          p_day: string
+          p_name: string
+          p_phone: string
+          p_surname: string
+          p_time: string
+        }
+        Returns: string
+      }
+      save_availability: { Args: { p_slots: Json }; Returns: undefined }
+      submit_review: {
+        Args: { p_body: string; p_rating: number }
+        Returns: undefined
       }
       cancel_appointment: { Args: { p_id: string }; Returns: undefined }
       has_role: {

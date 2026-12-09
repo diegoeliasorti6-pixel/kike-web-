@@ -16,8 +16,10 @@ export const getAppointments = createServerFn({ method: "POST" }).middleware([re
   check(appointments.error); check(role.error); check(profile.error); check(legacy.error);
   return { appointments: appointments.data ?? [], isOwner: role.data === true, profile: profile.data, userId: context.userId, legacy: legacy.data ?? [] };
 });
-export const requestAppointment = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(appointmentSchema.extend({ weekly: z.boolean().default(false) })).handler(async ({ data, context }) => {
-  const result = await context.supabase.rpc("request_appointment", { p_name: data.name, p_surname: data.surname, p_phone: data.phone, p_address: data.address, p_day: data.day });
+export const requestAppointment = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(appointmentSchema.extend({ weekly: z.boolean().default(false), time: z.string().regex(TIME_PATTERN).optional() })).handler(async ({ data, context }) => {
+  const person = { p_name: data.name, p_surname: data.surname, p_phone: data.phone, p_address: data.address, p_day: data.day };
+  // Con hora elegida de la lista de huecos libres se usa la función que comprueba que el hueco sigue libre.
+  const result = data.time ? await context.supabase.rpc("request_appointment_slot", { ...person, p_time: data.time }) : await context.supabase.rpc("request_appointment", person);
   check(result.error);
   if (!result.data) throw new Error("No se pudo crear la solicitud");
   if (data.weekly) check((await context.supabase.rpc("set_appointment_weekly", { p_id: result.data, p_weekly: true })).error);

@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMBER = "34690371167";
-export const WHATSAPP_DISPLAY = "690 371 167";
+export const WHATSAPP_NUMBER = "34625982854";
+export const WHATSAPP_DISPLAY = "625 98 28 54";
 export const SERVICE_ZONE = "Madrid y alrededores";
 
 export function waLink(text: string): string {

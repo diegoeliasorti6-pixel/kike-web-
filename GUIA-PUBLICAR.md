@@ -42,3 +42,30 @@ Sin esto, el enlace del correo de verificación no lleva a tu web.
    Diego puede quitarle el acceso desde la misma pantalla.
 4. Prueba: con otro correo real, regístrate como cliente, pide una cita y un plan a distancia,
    y comprueba que los dos propietarios los ven.
+
+---
+
+## 7. Mejoras nuevas (reseñas, recordatorios, progreso, huecos libres, inglés, app instalable)
+
+**Nota:** el alojamiento actual es Cloudflare Workers (el apartado 3 sobre Netlify está obsoleto).
+
+1. **Base de datos.** En Supabase > SQL Editor pega y ejecuta el contenido de `supabase-actualizacion-0008.sql`. Se ejecuta una sola vez.
+2. **Variables de ejecución** (Worker > Configuración > Variables y secretos):
+   - `RESEND_API_KEY` (secreto): clave de Resend.
+   - `REMINDER_FROM`: remitente verificado, por ejemplo `Kike Bogantes <citas@tudominio.es>`.
+   - `CRON_SECRET` (secreto): una contraseña larga inventada por ti.
+   Sin `RESEND_API_KEY` y `REMINDER_FROM` no se envían correos, pero la tarea diaria sigue consultando la base de datos (así Supabase gratis no se pausa).
+3. **Tarea diaria.** En GitHub crea `.github/workflows/recordatorios.yml` con el contenido de `extras/recordatorios.yml` (botón Add file > Create new file, escribiendo la ruta completa). En Settings > Secrets and variables > Actions añade:
+   - `REMINDERS_URL` = `https://TU-DOMINIO/api/reminders`
+   - `CRON_SECRET` = el mismo valor que en Cloudflare.
+   Pruébalo en Actions > Recordatorios > Run workflow.
+4. **Resend:** hasta que verifiques un dominio propio, solo puede enviar a tu propio correo. Verifica el dominio cuando se compre.
+5. **Huecos libres.** Kike entra en `/disponibilidad` y marca sus horas. Si no marca ninguna, los clientes siguen pidiendo cita eligiendo día en el calendario.
+6. **Reseñas.** Solo pueden opinar clientes con cita aceptada o plan activo. Kike las aprueba en `/resenas`. Las reseñas inventadas de la portada ya no existen: la sección aparece cuando hay alguna aprobada.
+7. **App instalable.** Desde el móvil: menú del navegador > «Añadir a pantalla de inicio».
+8. **Idioma.** El selector ES/EN está en la cabecera. Portada, acceso, formulario de cita y las páginas nuevas están traducidos; el interior de agenda y planes sigue mayormente en español.
+9. **Antes de entregar al cliente:** rellena los datos del titular en `src/components/legal-page.tsx` y la fecha en la política de privacidad.
+
+## 8. Teléfono y versión de día/noche
+- El WhatsApp de Kike es +34 625 98 28 54 (`src/lib/site.ts`).
+- Hay dos versiones de la web: **noche** (la de siempre, por defecto) y **día** (fondo claro, logo con negro y blanco invertidos). El botón sol/luna de la cabecera cambia entre ellas y recuerda la elección en ese navegador. El logo de día es `public/kike-bogantes-simbolo-dia.png`.

@@ -1,0 +1,21 @@
+# Cron diario gratuito que llama a la web para enviar los recordatorios del día siguiente.
+# Cómo activarlo: en GitHub > Actions > "New workflow" > "set up a workflow yourself", pega este archivo,
+# y en Settings > Secrets and variables > Actions crea:
+#   REMINDERS_URL = https://TU-DOMINIO/api/reminders
+#   CRON_SECRET   = la misma clave que pusiste en Cloudflare
+# Se ejecuta cada día a las 17:00 UTC (18:00 o 19:00 en Madrid). También mantiene activo el proyecto de Supabase.
+name: Recordatorios de cita
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+jobs:
+  recordatorios:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar a la web
+        env:
+          REMINDERS_URL: ${{ secrets.REMINDERS_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X POST "$REMINDERS_URL" -H "Authorization: Bearer $CRON_SECRET"

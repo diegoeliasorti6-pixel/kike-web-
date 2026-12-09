@@ -2,15 +2,16 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarDays, ClipboardList, Check, X, Plus } from "lucide-react";
+import { Check, X, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AccountButton } from "@/components/account-button";
+import { Logo } from "@/components/logo";
+import { ServiceNav } from "@/components/service-nav";
 import { TrainingPlanRequest } from "@/components/training-plan-request";
 import { TrainingPlanChat } from "@/components/training-plan-chat";
 import { TrainingWeek } from "@/components/training-week";
 import { getTrainingPlans, requestTrainingPlan, reviewTrainingPlan } from "@/lib/training-plans.functions";
 import { PLAN_STATUS, mayEditWorkout, mayReviewPlan } from "@/lib/training-plan-schema";
-const logoAsset = { url: "/kike-bogantes-simbolo.png" };
 
 const plansOptions = queryOptions({ queryKey: ["training-plans"], queryFn: () => getTrainingPlans(), refetchInterval: 10000 });
 export const Route = createFileRoute("/_authenticated/planes")({
@@ -39,10 +40,10 @@ function Plans() {
   const status = plan && (plan.status === "active" || plan.status === "pending" || plan.status === "rejected") ? PLAN_STATUS[plan.status] : "";
   const showForm = !data.isOwner && !live && (newRequest || data.plans.length === 0);
   return <main className="min-h-screen bg-background font-body text-foreground">
-    <header className="border-b border-border"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-5"><Link to="/" aria-label="Kike Bogantes · Inicio" className="flex min-w-0 items-center gap-2"><img src={logoAsset.url} alt="Logo de Kike Bogantes" width={374} height={374} className="size-12 shrink-0" /><span className="max-w-28 text-base font-bold leading-tight md:max-w-none md:text-xl">Kike Bogantes</span></Link><AccountButton /></div></header>
+    <header className="border-b border-border"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-5"><Link to="/" aria-label="Kike Bogantes · Inicio" className="flex min-w-0 items-center gap-2"><Logo className="size-12 shrink-0" /><span className="max-w-28 text-base font-bold leading-tight md:max-w-none md:text-xl">Kike Bogantes</span></Link><AccountButton /></div></header>
     <div className="mx-auto max-w-7xl px-5 py-8 md:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase text-primary">ENTRENAMIENTO A DISTANCIA</p><h1 className="mt-2 font-display text-4xl md:text-5xl">{data.isOwner ? "Planes de mis clientes" : "Mi plan de entrenamiento"}</h1></div>{!data.isOwner && !live && !showForm && <Button onClick={() => setNewRequest(true)}><Plus />Solicitar un plan</Button>}</div>
-      <nav aria-label="Servicios de mi cuenta" className="my-8 flex flex-wrap gap-2 border-b border-border pb-4"><Button variant="ghost" asChild><Link to="/agenda"><CalendarDays />Citas a domicilio</Link></Button><Button variant="secondary" asChild><Link to="/planes"><ClipboardList />Planes a distancia</Link></Button></nav>
+      <ServiceNav active="planes" isOwner={data.isOwner} />
       {showForm && <section className="mb-8 border-b border-border pb-8"><h2 className="mb-3 font-display text-3xl">Solicitar un plan a distancia</h2><p className="mb-6 max-w-xl text-sm text-muted-foreground">Entrena por tu cuenta con un plan personalizado. Kike revisará tu solicitud antes de preparar tus entrenamientos.</p><TrainingPlanRequest name={data.profile?.name ?? ""} surname={data.profile?.surname ?? ""} pending={create.isPending} {...(create.error ? { error: create.error.message } : {})} onSubmit={(input) => create.mutate({ data: input })} /></section>}
       {data.plans.length === 0 && data.isOwner && <p className="py-12 text-muted-foreground">Todavía no hay solicitudes de planes a distancia.</p>}
       {plan && <div className={data.isOwner ? "grid min-w-0 gap-8 xl:grid-cols-[220px_minmax(0,1fr)]" : "min-w-0"}>
