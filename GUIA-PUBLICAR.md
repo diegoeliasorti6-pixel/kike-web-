@@ -69,3 +69,6 @@ Sin esto, el enlace del correo de verificación no lleva a tu web.
 ## 8. Teléfono y versión de día/noche
 - El WhatsApp de Kike es +34 625 98 28 54 (`src/lib/site.ts`).
 - Hay dos versiones de la web: **noche** (la de siempre, por defecto) y **día** (fondo claro, logo con negro y blanco invertidos). El botón sol/luna de la cabecera cambia entre ellas y recuerda la elección en ese navegador. El logo de día es `public/kike-bogantes-simbolo-dia.png`.
+
+## 9. Sección "Sobre mí"
+La portada incluye la foto de Kike (`public/kike.jpg`) y un texto basado solo en lo que ya dice la web. Para añadir datos reales (titulación, años de experiencia…), Kike los confirma y se escriben en `src/lib/about.ts`; mientras esté vacío no se muestra ninguno. La foto lleva el logo de Wellness Revolution en la camiseta: conviene que Kike confirme que quiere esa foto.

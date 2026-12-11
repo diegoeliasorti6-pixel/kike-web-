@@ -8,6 +8,7 @@ import { Logo } from "@/components/logo";
 import { PublicReviews } from "@/components/public-reviews";
 import { RequestSection } from "@/components/request-section";
 import { useLang } from "@/lib/i18n";
+import { ABOUT_FACTS } from "@/lib/about";
 import { SERVICE_ZONE, WA_GENERAL, WHATSAPP_DISPLAY } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -44,6 +45,7 @@ function Index() {
       <Header />
       <Hero />
       <Features />
+      <About />
       <Services />
       <HowItWorks />
       <RequestSection />
@@ -138,6 +140,23 @@ function Features() {
             <p className="mt-3 opacity-80">{description}</p>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  const { t, lang } = useLang();
+  return (
+    <section id="sobre-mi" className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
+      <img src="/kike.jpg" alt={t("Kike Bogantes, entrenador personal", "Kike Bogantes, personal trainer")} width={900} height={900} loading="lazy" className="aspect-square w-full max-w-xs rounded-2xl object-cover shadow-glow md:max-w-none" />
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">{t("Sobre mí", "About me")}</p>
+        <h2 className="mt-3 font-display text-5xl">{t("Hola, soy Kike", "Hi, I'm Kike")}</h2>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">{t("Soy entrenador personal y trabajo a domicilio en Madrid y alrededores. Voy a tu casa con todo el material, así que no necesitas gimnasio ni desplazarte: solo tener ganas de empezar.", "I'm a personal trainer working at clients' homes in Madrid and surroundings. I bring all the equipment, so you don't need a gym or any commute: just the will to start.")}</p>
+        <p className="mt-4 max-w-xl text-lg text-muted-foreground">{t("Cada plan se hace a tu medida, ya sea para ganar fuerza, perder peso, mover mejor el cuerpo o volver a ponerte en forma. Sesiones de una hora, a tu ritmo y con seguimiento real.", "Every plan is tailored to you, whether you want to get stronger, lose weight, move better or get back in shape. One-hour sessions at your pace, with real follow-up.")}</p>
+        {ABOUT_FACTS.length > 0 && <ul className="mt-6 grid gap-2 text-sm font-semibold sm:grid-cols-2">{ABOUT_FACTS.map((fact) => <li key={fact.es} className="rounded-md border border-border px-4 py-3">{lang === "en" ? fact.en : fact.es}</li>)}</ul>}
+        <a href="#reserva" className="mt-8 inline-block rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground shadow-glow">{t("Pedir cita", "Book a session")}</a>
       </div>
     </section>
   );
